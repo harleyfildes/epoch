@@ -7,9 +7,7 @@
 <title>EPOCH | Official</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -47,9 +45,7 @@ section {
     margin-bottom: 22px;
 }
 
-h2 {
-    color: #c084fc;
-}
+h2 { color: #c084fc; }
 
 button {
     background: #9333ea;
@@ -61,8 +57,11 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #a855f7;
+button:hover { background: #a855f7; }
+
+#downloadStatus {
+    color: #c084fc;
+    margin-top: 12px;
 }
 
 footer {
@@ -100,10 +99,60 @@ footer {
     <p>Latest EPOCH script: v1.0</p>
     <p>Format: JavaScript (.js)</p>
 
-    <a href="./epoch.js" download="epoch.js">
-        <button type="button">Download EPOCH v1.0</button>
-    </a>
+    <button type="button" onclick="downloadEpoch()">
+        Download EPOCH v1.0
+    </button>
+
+    <p id="downloadStatus"></p>
 </section>
 
 <section>
-    <h
+    <h2>Installation</h2>
+    <p>Download epoch.js and select it using Tiramisu's Frida Scripts section.</p>
+    <p>Compatibility is still experimental.</p>
+</section>
+
+<section>
+    <h2>About EPOCH</h2>
+    <p>EPOCH is an experimental project exploring read-only lobby information and mod indicators.</p>
+</section>
+
+</main>
+
+<footer>EPOCH © 2026</footer>
+
+<script>
+async function downloadEpoch() {
+    const status = document.getElementById("downloadStatus");
+    status.textContent = "Preparing download...";
+
+    try {
+        const response = await fetch("./epoch.js");
+
+        if (!response.ok) {
+            throw new Error("Could not find epoch.js");
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "epoch.js";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.textContent = "Download started!";
+    } catch (error) {
+        status.textContent = "Download failed: " + error.message;
+    }
+}
+</script>
+
+</body>
+</html>
+```
