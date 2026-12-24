@@ -100,38 +100,10 @@ footer {
     <p>Latest EPOCH script: v1.0</p>
     <p>Format: JavaScript (.js)</p>
 
-    <button onclick="downloadEpoch()">
-        Download EPOCH v1.0
-    </button>
+    <a href="./epoch.js" download="epoch.js">
+        <button type="button">Download EPOCH v1.0</button>
+    </a>
 </section>
 
 <section>
-    <h2>Installation</h2>
-    <p>Download epoch.js and select it using Tiramisu's Frida Scripts section.</p>
-    <p>Compatibility is still experimental.</p>
-</section>
-
-<section>
-    <h2>About EPOCH</h2>
-    <p>EPOCH is an experimental project exploring read-only lobby information and mod indicators.</p>
-</section>
-
-</main>
-
-<footer>
-    EPOCH © 2026
-</footer>
-
-<script>
-async function downloadEpoch() {
-    const url = 'https://raw.githubusercontent.com/harleyfildes/epoch/main/epoch.js';
-
-    try {
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-        }
-
-        const script = await response.blob();
-        const download
+    <h
