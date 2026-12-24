@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EPOCH | Official</title>
+
 <style>
 * {
     box-sizing: border-box;
@@ -99,10 +100,9 @@ footer {
     <p>Latest EPOCH script: v1.0</p>
     <p>Format: JavaScript (.js)</p>
 
-    <a href="https://raw.githubusercontent.com/harleyfildes/epoch/main/epoch.js"
-       download="epoch.js">
-        <button>Download EPOCH v1.0</button>
-    </a>
+    <button onclick="downloadEpoch()">
+        Download EPOCH v1.0
+    </button>
 </section>
 
 <section>
@@ -122,6 +122,16 @@ footer {
     EPOCH © 2026
 </footer>
 
-</body>
-</html>
-```
+<script>
+async function downloadEpoch() {
+    const url = 'https://raw.githubusercontent.com/harleyfildes/epoch/main/epoch.js';
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
+
+        const script = await response.blob();
+        const download
